@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", serif;
+  --color-romantic-pink: #ff75c3;
+  --color-romantic-purple: #8f00ff;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Outfit:wght@300;400;600&display=swap');
+
+:root {
+  --bg-gradient: linear-gradient(135deg, #ff75c3 0%, #ffa647 20%, #ffe83f 40%, #9fff5b 60%, #70e2ff 80%, #cd93ff 100%);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #0f0c29;
+  color: white;
+  font-family: 'Outfit', sans-serif;
+}
+
+@keyframes breathing {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.bg-animate {
+  position: relative;
+  background: #0f0c29;
+  overflow: hidden;
+}
+
+.bg-animate::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, #2d0b3d 0%, #4a0e4e 30%, #1a0a2e 100%);
+  animation: rotateBG 20s linear infinite;
+  z-index: 0;
+  will-change: transform;
+}
+
+@keyframes rotateBG {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.text-shine {
+  background: linear-gradient(to right, #fff 20%, #ff75c3 40%, #ff75c3 60%, #fff 80%);
+  background-size: 200% auto;
+  color: #000;
+  background-clip: text;
+  text-fill-color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.glow-border {
+  position: relative;
+}
+
+.glow-border::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  right: -16px;
+  bottom: -16px;
+  background: linear-gradient(45deg, #ff75c3, #8f00ff, #00d2ff, #ff75c3, #8f00ff);
+  background-size: 300% 300%;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(32px);
+  opacity: 0.9;
+  animation: borderGlow 4s ease infinite;
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; opacity: 0.7; filter: blur(18px); }
+  50% { background-position: 100% 50%; opacity: 1; filter: blur(30px); }
+  100% { background-position: 0% 50%; opacity: 0.7; filter: blur(18px); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 117, 195, 0.5);
+  border-radius: 10px;
+}
